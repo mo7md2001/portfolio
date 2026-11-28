@@ -43,7 +43,18 @@
   .contact p{color:var(--mut);max-width:60ch;margin:10px auto 22px}
   #copied{color:var(--acc2);font-size:13px;min-height:20px;margin-top:10px}
   footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mut);font-size:13px;text-align:center}
-  @media(max-width:900px){.svc{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}h1{font-size:36px}}
+    .work{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  .work figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:14px}
+  .work img{width:100%;border-radius:12px;display:block}
+  .work figcaption{color:var(--mut);font-size:14px;margin-top:10px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 4px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .stat b{color:var(--acc2);font-size:18px;display:block}
+  .stat span{color:var(--mut);font-size:12px}
+  .reslinks{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:28px}
+  .reslink{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:10px 20px;font-weight:700;font-size:15px;text-decoration:none}
+  .reslink:hover{border-color:var(--acc);color:var(--acc2)}
+@media(max-width:900px){.svc{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.work{grid-template-columns:1fr}.stats{grid-template-columns:1fr}h1{font-size:36px}}
 </style>
 </head>
 <body>
@@ -76,6 +87,30 @@
       <ul><li>Ad angles and hooks per audience</li><li>Copywriting for ads and landing pages</li><li>AI video &amp; UGC production (see the Videos page)</li></ul></div>
       <div class="box"><h3>Optimisation &amp; Reporting</h3><p>Daily management with clear numbers — you always know what your money did.</p>
       <ul><li>Kill losers, scale winners, test constantly</li><li>Retargeting and lookalike audiences</li><li>Plain-language reports: spend, sales, ROAS</li></ul></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Results from real campaigns</h2>
+    <p class="sub">Documented campaign reports — numbers, not promises. Pick a platform:</p>
+    <div class="reslinks">
+      <a class="reslink" href="results-meta.html">Meta Ads</a>
+      <a class="reslink" href="results-google.html">Google Ads</a>
+      <a class="reslink" href="results-tiktok.html">TikTok Ads</a>
+      <a class="reslink" href="results-snapchat.html">Snapchat Ads</a>
+    </div>
+    <div class="work">
+      <figure><img src="assets/campaign-doctor-branding.jpg" alt="Doctor personal-brand engagement campaign report on Meta Ads">
+        <figcaption><b>Doctor personal brand — engagement campaign (Meta).</b> Documented report: 929.29 SAR spend, 15,598 engagements, 0.06 SAR per engagement.</figcaption>
+        <div class="stats">
+          <div class="stat"><b>929.29 SAR</b><span>Total spend</span></div>
+          <div class="stat"><b>15,598</b><span>Engagements</span></div>
+          <div class="stat"><b>0.06 SAR</b><span>Cost / engagement</span></div>
+        </div>
+      </figure>
+      <figure><img src="assets/campaign-leads-redacted.jpg" alt="CRM lead-tracking system for a lead-generation campaign (client data redacted)">
+        <figcaption><b>Lead generation — CRM follow-up system.</b> Lead data, qualification status and follow-up organised in one view. Client identities redacted for privacy.</figcaption>
+      </figure>
     </div>
   </section>
 
