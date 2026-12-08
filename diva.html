@@ -57,6 +57,11 @@
   .back{display:inline-block;margin:6px 0 0;color:var(--mut);font-size:14px;text-decoration:none}
   .back:hover{color:var(--txt)}
   footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mut);font-size:13px;text-align:center;margin-top:20px}
+  .cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;margin:26px 0 4px}
+  .cta .live{background:linear-gradient(135deg,var(--pink),var(--acc));border-color:transparent;color:#fff;padding:15px 28px;font-size:15.5px;box-shadow:0 12px 30px -14px rgba(246,96,171,.8)}
+  .cta .live:hover{filter:brightness(1.08)}
+  .cta small{color:var(--mut);font-size:13.5px}
+  .cta small a{color:var(--txt);text-decoration:none;border-bottom:1px solid var(--line)}
   @media(max-width:640px){
     .nav{flex-wrap:wrap;gap:8px}
     .logo{font-size:16px}
@@ -87,11 +92,15 @@
       <span class="tag">Vite</span><span class="tag">shadcn/ui</span><span class="tag">Framer Motion</span>
       <span class="tag">Convex + Convex Auth</span><span class="tag">RTL Arabic</span>
     </div>
+    <div class="cta">
+      <a class="btn live" href="https://mo7md2001.github.io/diva/" target="_blank" rel="noopener">Open the live storefront ↗</a>
+      <small>No sign-up needed: <a href="https://mo7md2001.github.io/diva/" target="_blank" rel="noopener">mo7md2001.github.io/diva</a> · screenshots further down</small>
+    </div>
   </div>
 
   <section>
-    <h2>Inside the build</h2>
-    <p class="sub">Real screenshots from the running app, not mockups. Use the arrows or the thumbnails to browse.</p>
+    <h2>Screenshots</h2>
+    <p class="sub">Stills from the same build, kept for the record. The live site above is the real thing to click, including the account screen that needs the backend.</p>
     <div class="viewer">
       <div class="stage"><a id="stageLink" href="#" target="_blank" rel="noopener"><img id="stageImg" alt="DIVA storefront home"></a></div>
       <div class="bar">
@@ -139,11 +148,12 @@
 
   <section>
     <div class="note">
-      <h3>How these screenshots were taken</h3>
+      <h3>What runs on the live site, and what does not</h3>
       <ul>
-        <li>Built from source with Vite, served locally, and captured in Chrome at 1440px and at 390px for the phone shots. No mockups and no design files.</li>
-        <li>The storefront content is static. The account area runs on Convex with Convex Auth (email one-time code or guest), so this page shows the sign-in step; the pages behind it need that backend running.</li>
-        <li>Source code stays private. This page shows the running build only.</li>
+        <li>Live and browsable at <a href="https://mo7md2001.github.io/diva/" target="_blank" rel="noopener" style="color:#f7cfe3">mo7md2001.github.io/diva</a>: home, best sellers, categories, offers, the brand story, reviews, and a product grid that filters by category with search, wishlist and cart.</li>
+        <li>Not connected: the customer account area. Sign-in, orders, tracking and saved addresses run on Convex with Convex Auth, and there is no backend behind the public build, so the sign-in step cannot complete there. Those screens are shown here as screenshots.</li>
+        <li>Screenshots were captured from the same build in Chrome at 1440px and 390px, not from design files.</li>
+        <li>The source stays private. Only the built output is published.</li>
       </ul>
     </div>
     <a class="back" href="projects.html">← Back to all projects</a>
