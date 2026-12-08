@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DIVA: Arabic RTL Skincare Storefront | Mohamed Essam</title>
+<meta name="description" content="DIVA: a premium Arabic RTL skincare storefront built in React 19, TypeScript and Tailwind v4 with Convex for accounts: category browsing, filterable product grid, cart, reviews and a customer account area.">
+<style>
+  :root{--bg:#0a0a0f;--panel:#12121a;--line:#23232f;--txt:#f2f2f5;--mut:#a7a7b5;--acc:#ff4d2e;--acc2:#ffb03a;--pink:#f660ab}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--txt);font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;line-height:1.6}
+  a{color:inherit}
+  img{display:block;max-width:100%}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  header{position:sticky;top:0;background:rgba(10,10,15,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:10}
+  .nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
+  .logo{font-weight:800;letter-spacing:.5px;font-size:18px;text-decoration:none}
+  .logo span{color:var(--acc)}
+  .nav nav a{margin-left:22px;text-decoration:none;color:var(--mut);font-size:14px}
+  .nav nav a:hover,.nav nav a.on{color:var(--txt)}
+  .hero{padding:56px 0 6px}
+  .kicker{color:var(--acc2);font-weight:700;letter-spacing:2px;font-size:12px;text-transform:uppercase}
+  h1{font-size:44px;line-height:1.1;margin:14px 0 16px;font-weight:900;letter-spacing:-.5px}
+  h1 em{font-style:normal;color:var(--pink)}
+  .hero p{color:var(--mut);font-size:18px;max-width:66ch}
+  .tags{margin:22px 0 0;display:flex;gap:8px;flex-wrap:wrap}
+  .tag{font-size:12px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;color:var(--mut);background:#0d0d14}
+  .tag.key{border-color:#3a2a33;color:#f7cfe3}
+  section{padding:40px 0}
+  h2{font-size:28px;font-weight:900;margin-bottom:8px;letter-spacing:-.3px}
+  .sub{color:var(--mut);margin-bottom:24px;max-width:70ch}
+  /* gallery */
+  .viewer{border:1px solid var(--line);border-radius:20px;background:var(--panel);overflow:hidden}
+  .stage{background:#08080c;display:flex;align-items:center;justify-content:center;min-height:320px;padding:14px}
+  .stage img{max-height:76vh;width:auto;border-radius:10px;border:1px solid #1c1c26}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 18px;border-top:1px solid var(--line);flex-wrap:wrap}
+  .cap{font-size:14px;color:var(--txt)}
+  .cap small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
+  .ctrl{display:flex;gap:8px;align-items:center}
+  .btn{font:inherit;cursor:pointer;background:#0d0d14;color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:13px;font-weight:700;text-decoration:none;display:inline-block}
+  .btn:hover{filter:brightness(1.25)}
+  .count{color:var(--mut);font-size:12.5px;min-width:52px;text-align:center}
+  .thumbs{display:grid;grid-template-columns:repeat(9,1fr);gap:8px;margin-top:12px}
+  .thumbs button{padding:0;border:2px solid transparent;border-radius:10px;background:#08080c;cursor:pointer;overflow:hidden;aspect-ratio:16/10;display:block}
+  .thumbs button img{width:100%;height:100%;object-fit:cover;object-position:top}
+  .thumbs button.on{border-color:var(--pink)}
+  .thumbs button:hover{border-color:#4a3a44}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
+  .card h3{font-size:17px;margin-bottom:8px}
+  .card p{color:var(--mut);font-size:14px}
+  .note{background:linear-gradient(135deg,#17121a,#0f0f16);border:1px solid var(--line);border-radius:18px;padding:22px 24px}
+  .note h3{font-size:16px;margin-bottom:10px}
+  .note ul{list-style:none;display:grid;gap:10px}
+  .note li{color:var(--mut);font-size:14px;padding-left:18px;position:relative}
+  .note li:before{content:"•";position:absolute;left:0;color:var(--pink)}
+  .back{display:inline-block;margin:6px 0 0;color:var(--mut);font-size:14px;text-decoration:none}
+  .back:hover{color:var(--txt)}
+  footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mut);font-size:13px;text-align:center;margin-top:20px}
+  @media(max-width:640px){
+    .nav{flex-wrap:wrap;gap:8px}
+    .logo{font-size:16px}
+    .nav nav{display:flex;flex-wrap:wrap;gap:12px}
+    .nav nav a{margin-left:0;font-size:12.5px}
+  }
+  @media(max-width:900px){
+    .grid{grid-template-columns:1fr}
+    h1{font-size:32px}
+    .thumbs{grid-template-columns:repeat(5,1fr)}
+    .stage img{max-height:60vh}
+  }
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="logo" href="index.html">MOHAMED<span>.</span>ESSAM</a>
+  <nav><a href="media-buyer.html">Media Buying</a><a href="videos.html">Videos</a><a href="projects.html" class="on">Projects</a><a href="index.html">Home</a></nav>
+</div></header>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="kicker">🛍️ E-Commerce · Arabic RTL</div>
+    <h1>DIVA: a skincare storefront built for the <em>Arabic</em> market.</h1>
+    <p>A premium Arabic storefront for a skincare brand: category browsing, a filterable product grid with search, cart and wishlist, offers, verified reviews, and a customer account area. Everything is right-to-left, priced in EGP and written in Modern Standard Arabic.</p>
+    <div class="tags">
+      <span class="tag key">React 19</span><span class="tag key">TypeScript</span><span class="tag key">Tailwind v4</span>
+      <span class="tag">Vite</span><span class="tag">shadcn/ui</span><span class="tag">Framer Motion</span>
+      <span class="tag">Convex + Convex Auth</span><span class="tag">RTL Arabic</span>
+    </div>
+  </div>
+
+  <section>
+    <h2>Inside the build</h2>
+    <p class="sub">Real screenshots from the running app, not mockups. Use the arrows or the thumbnails to browse.</p>
+    <div class="viewer">
+      <div class="stage"><a id="stageLink" href="#" target="_blank" rel="noopener"><img id="stageImg" alt="DIVA storefront home"></a></div>
+      <div class="bar">
+        <div class="cap"><span id="capTitle">Storefront home</span><small id="capNote">Hero, brand line and the start of the product rail · desktop, 1440px</small></div>
+        <div class="ctrl">
+          <button class="btn" id="prev" type="button" aria-label="Previous screenshot">← Prev</button>
+          <span class="count" id="count">1 / 9</span>
+          <button class="btn" id="next" type="button" aria-label="Next screenshot">Next →</button>
+        </div>
+      </div>
+    </div>
+    <div class="thumbs" id="thumbs"></div>
+  </section>
+
+  <section>
+    <h2>What it does</h2>
+    <p class="sub">The storefront is the whole shopping journey, not a landing page with pictures of products.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Arabic-first, right to left</h3>
+        <p>The document is <code>dir="rtl"</code> end to end: navigation, cards, prices and forms all mirror. Arabic display type for headings, a clean UI face for body text, and prices in EGP with Arabic numerals.</p>
+      </div>
+      <div class="card">
+        <h3>Category browsing</h3>
+        <p>Six care categories (skin, hair, body, natural oils, bundles and offers), each with its own image and a one-click jump into the filtered grid.</p>
+      </div>
+      <div class="card">
+        <h3>Filterable product grid</h3>
+        <p>Best sellers with discount badges, star ratings from review counts, a category filter, live search, a wishlist toggle and add-to-cart that confirms with a toast.</p>
+      </div>
+      <div class="card">
+        <h3>Offers and bundles</h3>
+        <p>A promo band for the seasonal discount and a full-routine bundle priced against buying the same products separately.</p>
+      </div>
+      <div class="card">
+        <h3>Trust content</h3>
+        <p>Reviews with the platform they came from (Facebook, TikTok, Instagram), the brand story, and a tabbed FAQ and policy block covering shipping, returns and terms.</p>
+      </div>
+      <div class="card">
+        <h3>Customer account</h3>
+        <p>Sign in with a one-time email code or continue as a guest, then land on an account area with orders, order tracking, saved addresses and account details.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="note">
+      <h3>How these screenshots were taken</h3>
+      <ul>
+        <li>Built from source with Vite, served locally, and captured in Chrome at 1440px and at 390px for the phone shots. No mockups and no design files.</li>
+        <li>The storefront content is static. The account area runs on Convex with Convex Auth (email one-time code or guest), so this page shows the sign-in step; the pages behind it need that backend running.</li>
+        <li>Source code stays private. This page shows the running build only.</li>
+      </ul>
+    </div>
+    <a class="back" href="projects.html">← Back to all projects</a>
+  </section>
+</div>
+
+<footer>© 2026 Mohamed Essam · Websites &amp; Systems</footer>
+
+<script src="diva-imgs-1.js"></script>
+<script src="diva-imgs-2.js"></script>
+<script>
+  var shots = [
+    {id:"hero", title:"Storefront home", note:"Hero, brand line and the start of the product rail · desktop, 1440px"},
+    {id:"products", title:"Best sellers", note:"Filtered to skin care: discount badges, ratings, wishlist and add to cart · desktop"},
+    {id:"categories", title:"Shop by category", note:"Six care categories, each opening the filtered grid · desktop"},
+    {id:"offers", title:"Offers", note:"Seasonal discount band that leads into the bundles · desktop"},
+    {id:"story", title:"Brand story", note:"The story block that carries the brand copy · desktop"},
+    {id:"reviews", title:"Customer reviews", note:"Reviews with the platform each one came from · desktop"},
+    {id:"account", title:"Customer account: sign in", note:"One-time email code or guest checkout entry · desktop"},
+    {id:"mobilehero", title:"Phone: home", note:"The same storefront at 390px, right-to-left · phone"},
+    {id:"mobileproducts", title:"Phone: product grid", note:"Two-up product grid, cart buttons within thumb reach · phone"}
+  ];
+  var i = 0;
+  var img = document.getElementById("stageImg"),
+      link = document.getElementById("stageLink"),
+      t = document.getElementById("capTitle"),
+      n = document.getElementById("capNote"),
+      c = document.getElementById("count"),
+      thumbs = document.getElementById("thumbs");
+
+  function srcOf(id) {
+    var set = window.DIVA_IMG || {};
+    return set[id] || "";
+  }
+
+  shots.forEach(function (s, k) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("aria-label", s.title);
+    var im = document.createElement("img");
+    im.alt = "";
+    im.src = srcOf(s.id);
+    b.appendChild(im);
+    b.onclick = function () { show(k); };
+    thumbs.appendChild(b);
+  });
+
+  function show(k) {
+    i = (k + shots.length) % shots.length;
+    var s = shots[i], src = srcOf(s.id);
+    img.src = src; link.href = src; img.alt = s.title;
+    t.textContent = s.title; n.textContent = s.note;
+    c.textContent = (i + 1) + " / " + shots.length;
+    [].forEach.call(thumbs.children, function (el, j) { el.className = j === i ? "on" : ""; });
+  }
+  document.getElementById("prev").onclick = function () { show(i - 1); };
+  document.getElementById("next").onclick = function () { show(i + 1); };
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowLeft") show(i - 1);
+    if (e.key === "ArrowRight") show(i + 1);
+  });
+  show(0);
+</script>
+</body>
+</html>
