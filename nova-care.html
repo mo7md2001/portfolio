@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVA CARE: Shopify Liquid theme | Mohamed Essam</title>
+<meta name="description" content="NOVA CARE: a Shopify Liquid theme for hair care with 19 sections, 6 JSON templates, 5 snippets, Arabic and English locales with RTL, and a working bundle builder.">
+<style>
+  :root{--bg:#0a0a0f;--panel:#12121a;--line:#23232f;--txt:#f2f2f5;--mut:#a7a7b5;--acc:#ff4d2e;--acc2:#ffb03a;--nova:#2f9e63}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--txt);font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;line-height:1.6}
+  a{color:inherit}
+  img{display:block;max-width:100%}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  header{position:sticky;top:0;background:rgba(10,10,15,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:10}
+  .nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
+  .logo{font-weight:800;letter-spacing:.5px;font-size:18px;text-decoration:none}
+  .logo span{color:var(--acc)}
+  .nav nav a{margin-left:22px;text-decoration:none;color:var(--mut);font-size:14px}
+  .nav nav a:hover,.nav nav a.on{color:var(--txt)}
+  .hero{padding:56px 0 6px}
+  .kicker{color:var(--acc2);font-weight:700;letter-spacing:2px;font-size:12px;text-transform:uppercase}
+  h1{font-size:44px;line-height:1.1;margin:14px 0 16px;font-weight:900;letter-spacing:-.5px}
+  h1 em{font-style:normal;color:var(--nova)}
+  .hero p{color:var(--mut);font-size:18px;max-width:66ch}
+  .tags{margin:22px 0 0;display:flex;gap:8px;flex-wrap:wrap}
+  .tag{font-size:12px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;color:var(--mut);background:#0d0d14}
+  .tag.key{border-color:#27402f;color:#bfe6cd}
+  section{padding:40px 0}
+  h2{font-size:28px;font-weight:900;margin-bottom:8px;letter-spacing:-.3px}
+  .sub{color:var(--mut);margin-bottom:24px;max-width:70ch}
+  .viewer{border:1px solid var(--line);border-radius:20px;background:var(--panel);overflow:hidden}
+  .stage{background:#08080c;display:flex;align-items:center;justify-content:center;min-height:180px;padding:14px}
+  .stage img{max-height:74vh;width:auto;border-radius:10px;border:1px solid #1c1c26}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 18px;border-top:1px solid var(--line);flex-wrap:wrap}
+  .cap{font-size:14px}
+  .cap small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
+  .ctrl{display:flex;gap:8px;align-items:center}
+  .btn{font:inherit;cursor:pointer;background:#0d0d14;color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:13px;font-weight:700;text-decoration:none;display:inline-block}
+  .btn:hover{filter:brightness(1.25)}
+  .count{color:var(--mut);font-size:12.5px;min-width:52px;text-align:center}
+  .thumbs{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:12px}
+  .thumbs button{padding:0;border:2px solid transparent;border-radius:10px;background:#08080c;cursor:pointer;overflow:hidden;aspect-ratio:16/10;display:block}
+  .thumbs button img{width:100%;height:100%;object-fit:cover;object-position:top}
+  .thumbs button.on{border-color:var(--nova)}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
+  .card h3{font-size:17px;margin-bottom:8px}
+  .card p{color:var(--mut);font-size:14px}
+  .tree{background:#08080c;border:1px solid var(--line);border-radius:18px;padding:20px 22px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;color:#c9d6cd;overflow-x:auto;line-height:1.75}
+  .tree b{color:#7fd8a0;font-weight:600}
+  .tree i{color:#6b7280;font-style:normal}
+  .note{background:linear-gradient(135deg,#141b16,#0f1410);border:1px solid var(--line);border-radius:18px;padding:22px 24px}
+  .note h3{font-size:16px;margin-bottom:10px}
+  .note ul{list-style:none;display:grid;gap:10px}
+  .note li{color:var(--mut);font-size:14px;padding-left:18px;position:relative}
+  .note li:before{content:"•";position:absolute;left:0;color:var(--nova)}
+  .back{display:inline-block;margin:6px 0 0;color:var(--mut);font-size:14px;text-decoration:none}
+  .back:hover{color:var(--txt)}
+  footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mut);font-size:13px;text-align:center;margin-top:20px}
+  @media(max-width:640px){
+    .nav{flex-wrap:wrap;gap:8px}
+    .logo{font-size:16px}
+    .nav nav{display:flex;flex-wrap:wrap;gap:12px}
+    .nav nav a{margin-left:0;font-size:12.5px}
+  }
+  @media(max-width:900px){.grid{grid-template-columns:1fr}h1{font-size:32px}.thumbs{grid-template-columns:repeat(4,1fr)}.stage img{max-height:58vh}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="logo" href="index.html">MOHAMED<span>.</span>ESSAM</a>
+  <nav><a href="media-buyer.html">Media Buying</a><a href="videos.html">Videos</a><a href="projects.html" class="on">Projects</a><a href="index.html">Home</a></nav>
+</div></header>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="kicker">🧴 Shopify Theme · Liquid</div>
+    <h1>NOVA CARE: a hair-care storefront built as a <em>Shopify theme</em>.</h1>
+    <p>A real Shopify Liquid theme, not a landing page: nineteen sections, six JSON templates, a product page with the buy box, a collection grid, and a bundle builder that totals the customer's picks as they choose. Arabic and English locales ship with it, and the Arabic one switches the whole layout to RTL.</p>
+    <div class="tags">
+      <span class="tag key">Shopify Liquid</span><span class="tag key">19 sections</span><span class="tag key">JSON templates</span>
+      <span class="tag">ar + en locales</span><span class="tag">RTL</span><span class="tag">Bundle builder</span><span class="tag">Theme settings schema</span>
+    </div>
+  </div>
+
+  <section>
+    <h2>Inside the theme</h2>
+    <p class="sub">Home, a collection, a product page and the bundle builder. Use the arrows or the thumbnails.</p>
+    <div class="viewer">
+      <div class="stage"><a id="stageLink" href="#" target="_blank" rel="noopener"><img id="stageImg" alt="NOVA CARE home"></a></div>
+      <div class="bar">
+        <div class="cap"><span id="capTitle">Home</span><small id="capNote">Hero, best sellers and the first product rail · desktop, 1440px</small></div>
+        <div class="ctrl">
+          <button class="btn" id="prev" type="button" aria-label="Previous screenshot">← Prev</button>
+          <span class="count" id="count">1 / 7</span>
+          <button class="btn" id="next" type="button" aria-label="Next screenshot">Next →</button>
+        </div>
+      </div>
+    </div>
+    <div class="thumbs" id="thumbs"></div>
+  </section>
+
+  <section>
+    <h2>What is in it</h2>
+    <p class="sub">The structure is the point: this is the thing a merchant installs and then edits without touching code.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Nineteen sections, six JSON templates</h3>
+        <p>Hero banner, featured collection, category cards, promo benefits, bundle offers, bundle builder, product story, ingredients and science, testimonials, FAQ accordion, newsletter strip, header and footer. Templates: index, product, collection, cart, page and contact.</p>
+      </div>
+      <div class="card">
+        <h3>Merchant settings, not hardcoded copy</h3>
+        <p>Every section carries a <code>{% schema %}</code> with its own settings and blocks, and the theme has a global settings schema for brand name, logo, primary colour, page width and section spacing. Blocks mean a merchant adds or reorders testimonials, categories and bundle items from the editor.</p>
+      </div>
+      <div class="card">
+        <h3>Arabic and English, with RTL</h3>
+        <p>Two locale files, <code>ar.default.json</code> and <code>en.default.json</code>, and the layout reads the active locale to set <code>dir="rtl"</code> and load <code>rtl.css</code>. Interface strings come from the locale files, so switching language is a store setting, not a rewrite.</p>
+      </div>
+      <div class="card">
+        <h3>Bundle builder that does the maths</h3>
+        <p>A real section, not a theme setting: the customer ticks products, the section totals the picks, and the discount tiers step up at three, four and five items.</p>
+      </div>
+      <div class="card">
+        <h3>Product page with the buy box</h3>
+        <p>Product media, price, description, quantity selector and an add-to-cart form, all rendered from the product template. The collection template renders the grid from the products in that collection.</p>
+      </div>
+      <div class="card">
+        <h3>Reusable snippets</h3>
+        <p>Product card, price, rating stars, quantity selector and icon are snippets, so a change in one place lands everywhere they are rendered.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>The theme itself</h2>
+    <p class="sub">File structure as it ships.</p>
+    <div class="tree">
+<b>sections/</b>  19 files <i>(hero-banner, featured-collection-grid, category-cards, promo-benefits, bundle-offers, bundle-builder, featured-product-story, ingredients-science, testimonials, faq-accordion, announcement-bar, header, footer, newsletter-strip, main-product, main-collection-product-grid, main-cart, main-page, main-contact)</i><br>
+<b>templates/</b>  6 JSON templates <i>(index, product, collection, cart, page, page.contact)</i><br>
+<b>snippets/</b>  5 files <i>(product-card, price, rating-stars, quantity-selector, icon)</i><br>
+<b>layout/</b>  theme.liquid <i>(locale-aware dir, asset loading, section groups)</i><br>
+<b>locales/</b>  ar.default.json, en.default.json<br>
+<b>assets/</b>  base.css, components.css, rtl.css, theme.js, bundle-builder.js<br>
+<b>config/</b>  settings_schema.json <i>(brand, colours, page width, spacing)</i>
+    </div>
+  </section>
+
+  <section>
+    <div class="note">
+      <h3>How these screenshots were taken</h3>
+      <ul>
+        <li>This is the theme's own Liquid, rendered locally: the real <code>layout/theme.liquid</code>, the real sections from <code>templates/index.json</code>, <code>collection.json</code> and <code>product.json</code>, each section's <code>{% schema %}</code> defaults, and the theme's own CSS and JavaScript. Then captured in Chrome at 1440px and 390px.</li>
+        <li>It is not running on a live Shopify store. There is no store behind it, so the product data and the product photography are sample data I made for the render: eight products across four categories, with the pack shots drawn as SVG in the theme's own palette. A real store would fill the same settings with its own catalogue.</li>
+        <li>The cart, checkout and account pages are part of the theme but need Shopify behind them, so they are not shown here.</li>
+        <li>Source code stays private. This page shows the rendered theme only.</li>
+      </ul>
+    </div>
+    <a class="back" href="projects.html">← Back to all projects</a>
+  </section>
+</div>
+
+<footer>© 2026 Mohamed Essam · Websites &amp; Systems</footer>
+
+<script src="nova-imgs-1.js"></script>
+<script src="nova-imgs-2.js"></script>
+<script>
+  var shots = [
+    {id:"home", title:"Home", note:"Hero, best sellers and the first product rail · desktop, 1440px"},
+    {id:"products", title:"Best sellers", note:"The featured collection section, product cards and quick add · desktop"},
+    {id:"categories", title:"Shop by category", note:"Category cards, four blocks a merchant can edit · desktop"},
+    {id:"builder", title:"Bundle builder", note:"Pick products, watch the total and the discount tiers · desktop"},
+    {id:"collection", title:"Collection template", note:"The collection grid rendered from the collection's products · desktop"},
+    {id:"product", title:"Product template", note:"Product media, price, description and the add to cart form · desktop"},
+    {id:"mobile", title:"Phone: home", note:"The same theme at 390px · phone"}
+  ];
+  var i = 0;
+  var img = document.getElementById("stageImg"),
+      link = document.getElementById("stageLink"),
+      t = document.getElementById("capTitle"),
+      n = document.getElementById("capNote"),
+      c = document.getElementById("count"),
+      thumbs = document.getElementById("thumbs");
+  function srcOf(id){ var s = window.NOVA_IMG || {}; return s[id] || ""; }
+  shots.forEach(function (s, k) {
+    var b = document.createElement("button");
+    b.type = "button"; b.setAttribute("aria-label", s.title);
+    var im = document.createElement("img"); im.alt = ""; im.src = srcOf(s.id);
+    b.appendChild(im); b.onclick = function () { show(k); };
+    thumbs.appendChild(b);
+  });
+  function show(k) {
+    i = (k + shots.length) % shots.length;
+    var s = shots[i], src = srcOf(s.id);
+    img.src = src; link.href = src; img.alt = s.title;
+    t.textContent = s.title; n.textContent = s.note;
+    c.textContent = (i + 1) + " / " + shots.length;
+    [].forEach.call(thumbs.children, function (el, j) { el.className = j === i ? "on" : ""; });
+  }
+  document.getElementById("prev").onclick = function () { show(i - 1); };
+  document.getElementById("next").onclick = function () { show(i + 1); };
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowLeft") show(i - 1);
+    if (e.key === "ArrowRight") show(i + 1);
+  });
+  show(0);
+</script>
+</body>
+</html>
