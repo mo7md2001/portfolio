@@ -104,6 +104,12 @@
         <div class="links"><a class="lnk live" href="https://mo7md2001.github.io/stockroom/" target="_blank" rel="noopener">Live demo ↗</a><button class="lnk shot" data-gallery="stockroom">See the screens</button><a class="lnk" href="https://github.com/mo7md2001/stockroom" target="_blank" rel="noopener">Source ↗</a></div>
       </div>
       <div class="card">
+        <h3>عيادة الأمل — Clinic Management System</h3>
+        <p>A complete orthopaedic clinic system for phone and desktop: patients with colour-coded cases, follow-ups and appointments, and earnings computed from recorded visits. Arabic and English, and it works offline. This is a portfolio demo running on sample data — not a live clinic.</p>
+        <div class="tags"><span class="tag">PWA</span><span class="tag">Offline</span><span class="tag">Arabic / English</span><span class="tag">RTL</span><span class="tag">localStorage</span></div>
+        <div class="links"><a class="lnk live" href="https://mo7md2001.github.io/ortho-clinic/" target="_blank" rel="noopener">Open the live app ↗</a><button class="lnk shot" data-gallery="clinic">See the screens</button></div>
+      </div>
+      <div class="card">
         <h3>Petal House — Flower Store</h3>
         <p>An online flower shop with per-product pages, categories in the cart and smart upsells like chocolate with flowers. Built as a sample project.</p>
         <div class="tags"><span class="tag">E-Commerce</span><span class="tag">Store</span><span class="tag">Design</span></div>
@@ -198,9 +204,11 @@
 </div>
 <script src="shots-1.js"></script>
 <script src="shots-2.js"></script>
+<script src="shots-3.js"></script>
+<script src="shots-4.js"></script>
 <script>
 (function(){
-  var GROUPS = {"nabd": [{"k": "nabd-home", "c": "Nabd — home: search by specialty and area, with the nearest free appointment on each doctor card."}, {"k": "nabd-doctor", "c": "Nabd — doctor page: real free slots, with the booking summary filling as a slot is picked."}, {"k": "nabd-booking", "c": "Nabd — booking: patient details with the appointment summary alongside."}, {"k": "nabd-success", "c": "Nabd — confirmed: reference code and the appointment details."}], "stockroom": [{"k": "sr-overview", "c": "Stockroom — Overview: open orders, units to pick, low stock and stock at cost."}, {"k": "sr-orders", "c": "Stockroom — Orders: allocate, top up, fulfil or cancel each order."}, {"k": "sr-stock", "c": "Stockroom — Stock: on hand, reserved and free units per SKU, restock in one click."}, {"k": "sr-ledger", "c": "Stockroom — Ledger: every stock movement appended, totals balanced."}]};
+  var GROUPS = {"nabd": [{"k": "nabd-home", "c": "Nabd — home: search by specialty and area, with the nearest free appointment on each doctor card."}, {"k": "nabd-doctor", "c": "Nabd — doctor page: real free slots, with the booking summary filling as a slot is picked."}, {"k": "nabd-booking", "c": "Nabd — booking: patient details with the appointment summary alongside."}, {"k": "nabd-success", "c": "Nabd — confirmed: reference code and the appointment details."}], "stockroom": [{"k": "sr-overview", "c": "Stockroom — Overview: open orders, units to pick, low stock and stock at cost."}, {"k": "sr-orders", "c": "Stockroom — Orders: allocate, top up, fulfil or cancel each order."}, {"k": "sr-stock", "c": "Stockroom — Stock: on hand, reserved and free units per SKU, restock in one click."}, {"k": "sr-ledger", "c": "Stockroom — Ledger: every stock movement appended, totals balanced."}], "clinic": [{"k": "cl-dash", "c": "عيادة الأمل — dashboard: the four daily actions, today's appointments, overdue follow-ups with contact buttons, and open cases by type."}, {"k": "cl-list", "c": "Patients list: colour legend, type filters, and every case tagged by type and severity with its follow-up countdown."}, {"k": "cl-file", "c": "Patient file: colour-coded cases with diagnosis and plan, visits with their fees, edit and delete per visit."}, {"k": "cl-money", "c": "Earnings: this month against last month with the delta, total collected, unpaid visits and recent visits."}, {"k": "cl-phone", "c": "The same dashboard at 390px on a phone."}]};
   var box = document.getElementById('lightbox');
   var img = document.getElementById('lbImg'), cap = document.getElementById('lbCap'), count = document.getElementById('lbCount');
   var list = [], at = 0;
