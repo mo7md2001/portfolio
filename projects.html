@@ -46,6 +46,18 @@
   .contact p{color:var(--mut);max-width:60ch;margin:10px auto 22px}
   footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mut);font-size:13px;text-align:center}
   @media(max-width:900px){.grid,.svc{grid-template-columns:1fr}h1{font-size:36px}}
+
+  .lnk.shot{border:1px solid var(--line);background:#0d0d14;color:#fff;cursor:pointer;font-family:inherit}
+  .lightbox{position:fixed;inset:0;z-index:100;background:rgba(6,6,10,.94);display:flex;flex-direction:column;padding:18px}
+  .lightbox[hidden]{display:none}
+  .lb-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#a7a7b5;font-size:13px;margin-bottom:10px}
+  .lb-bar button{background:none;border:1px solid #33333f;color:#f2f2f5;border-radius:999px;padding:7px 15px;font-family:inherit;font-size:13px;cursor:pointer}
+  .lb-stage{flex:1;display:flex;align-items:center;gap:10px;min-height:0}
+  .lb-stage img{max-width:100%;max-height:100%;margin:0 auto;border-radius:10px;box-shadow:0 30px 70px -30px #000;object-fit:contain}
+  .lb-nav{background:rgba(255,255,255,.08);border:1px solid #33333f;color:#fff;border-radius:999px;width:44px;height:44px;font-size:20px;cursor:pointer;flex:none}
+  .lb-nav:hover{background:rgba(255,255,255,.18)}
+  .lb-cap{color:#c9c9d4;font-size:13.5px;text-align:center;margin:12px auto 2px;max-width:70ch}
+  @media(max-width:640px){.lb-nav{width:36px;height:36px;font-size:17px}.lb-cap{font-size:12.5px}}
 </style>
 </head>
 <body>
@@ -77,13 +89,13 @@
         <h3>نبض — Clinic Booking</h3>
         <p>A clinic booking product in Arabic: search by specialty and area, real slot availability, a validated booking flow that returns a reference code, and a bookings page where the patient cancels. Eight doctors across six areas, phone-first throughout.</p>
         <div class="tags"><span class="tag">Booking</span><span class="tag">Arabic / RTL</span><span class="tag">Platform</span></div>
-        <div class="links"><a class="lnk live" href="https://mo7md2001.github.io/nabd-clinic/" target="_blank" rel="noopener">Live demo ↗</a></div>
+        <div class="links"><a class="lnk live" href="https://mo7md2001.github.io/nabd-clinic/" target="_blank" rel="noopener">Live demo ↗</a><button class="lnk shot" data-gallery="nabd">See the screens</button></div>
       </div>
       <div class="card">
         <h3>Stockroom — Fulfilment Console</h3>
         <p>A stock and order fulfilment console built in TypeScript, React and Node, with 48 tests covering the order state machine and stock reconciliation.</p>
         <div class="tags"><span class="tag">TypeScript</span><span class="tag">React</span><span class="tag">Node</span></div>
-        <div class="links"><a class="lnk live" href="https://mo7md2001.github.io/stockroom/" target="_blank" rel="noopener">Live demo ↗</a><a class="lnk" href="https://github.com/mo7md2001/stockroom" target="_blank" rel="noopener">Source ↗</a></div>
+        <div class="links"><a class="lnk live" href="https://mo7md2001.github.io/stockroom/" target="_blank" rel="noopener">Live demo ↗</a><button class="lnk shot" data-gallery="stockroom">See the screens</button><a class="lnk" href="https://github.com/mo7md2001/stockroom" target="_blank" rel="noopener">Source ↗</a></div>
       </div>
       <div class="card">
         <h3>Petal House — Flower Store</h3>
@@ -168,5 +180,48 @@
 </div>
 
 <footer>© 2026 Mohamed Essam — Websites &amp; Systems</footer>
+
+<div class="lightbox" id="lightbox" hidden>
+  <div class="lb-bar"><span id="lbCount"></span><button type="button" id="lbClose">Close ✕</button></div>
+  <div class="lb-stage">
+    <button class="lb-nav" type="button" id="lbPrev" aria-label="Previous">‹</button>
+    <img id="lbImg" alt="">
+    <button class="lb-nav" type="button" id="lbNext" aria-label="Next">›</button>
+  </div>
+  <p class="lb-cap" id="lbCap"></p>
+</div>
+<script src="shots-1.js"></script>
+<script src="shots-2.js"></script>
+<script>
+(function(){
+  var GROUPS = {"nabd": [{"k": "nabd-home", "c": "Nabd — home: search by specialty and area, with the nearest free appointment on each doctor card."}, {"k": "nabd-doctor", "c": "Nabd — doctor page: real free slots, with the booking summary filling as a slot is picked."}, {"k": "nabd-booking", "c": "Nabd — booking: patient details with the appointment summary alongside."}, {"k": "nabd-success", "c": "Nabd — confirmed: reference code and the appointment details."}], "stockroom": [{"k": "sr-overview", "c": "Stockroom — Overview: open orders, units to pick, low stock and stock at cost."}, {"k": "sr-orders", "c": "Stockroom — Orders: allocate, top up, fulfil or cancel each order."}, {"k": "sr-stock", "c": "Stockroom — Stock: on hand, reserved and free units per SKU, restock in one click."}, {"k": "sr-ledger", "c": "Stockroom — Ledger: every stock movement appended, totals balanced."}]};
+  var box = document.getElementById('lightbox');
+  var img = document.getElementById('lbImg'), cap = document.getElementById('lbCap'), count = document.getElementById('lbCount');
+  var list = [], at = 0;
+  function show(i){
+    at = (i + list.length) % list.length;
+    var it = list[at];
+    img.src = (window.SHOTS && window.SHOTS[it.k]) || '';
+    img.alt = it.c;
+    cap.textContent = it.c;
+    count.textContent = (at + 1) + ' / ' + list.length;
+  }
+  function open(name){ list = GROUPS[name] || []; at = 0; box.hidden = false; document.body.style.overflow = 'hidden'; show(0); }
+  function close(){ box.hidden = true; document.body.style.overflow = ''; }
+  document.querySelectorAll('[data-gallery]').forEach(function(b){
+    b.addEventListener('click', function(){ open(b.getAttribute('data-gallery')); });
+  });
+  document.getElementById('lbClose').addEventListener('click', close);
+  document.getElementById('lbPrev').addEventListener('click', function(){ show(at - 1); });
+  document.getElementById('lbNext').addEventListener('click', function(){ show(at + 1); });
+  box.addEventListener('click', function(e){ if (e.target === box) close(); });
+  document.addEventListener('keydown', function(e){
+    if (box.hidden) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowRight') show(at - 1);
+    if (e.key === 'ArrowLeft') show(at + 1);
+  });
+})();
+</script>
 </body>
 </html>
