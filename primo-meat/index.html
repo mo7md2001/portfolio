@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>بريمو ميت | Primo Meat — لحوم بريميوم توصل لبابك</title>
+<meta name="description" content="تطبيق توصيل لحوم بريميوم: ستيك، مفروم، قطع طازجة، عروض، سلة، دفع وتتبع طلب.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0} :root{--red:#b42318;--red2:#7a271a;--cream:#fff8f0;--ink:#241612;--mut:#7c6a61;--card:#fff;--line:#f0e2d6;--gold:#c98a2d;--green:#178a4c}
+body{font-family:Almarai,system-ui;background:var(--cream);color:var(--ink)} button,input,select,textarea{font:inherit} button{cursor:pointer;border:0}
+.wrap{max-width:1180px;margin:auto;padding:0 18px 110px}
+header{position:sticky;top:0;z-index:40;background:rgba(255,248,240,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.hbar{max-width:1180px;margin:auto;padding:14px 18px;display:flex;align-items:center;gap:14px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px}.logo i{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,var(--red),var(--red2));color:#fff;display:grid;place-items:center;font-style:normal;font-size:22px;box-shadow:0 10px 24px #b4231840}
+.logo small{display:block;font-size:11px;color:var(--mut);font-weight:700}.sp{flex:1}
+.iconbtn{width:44px;height:44px;border-radius:14px;background:#fff;border:1px solid var(--line);font-size:19px;position:relative;transition:.2s}.iconbtn:active{transform:scale(.92)}
+.badge{position:absolute;top:-6px;inset-inline-start:-6px;background:var(--red);color:#fff;border-radius:99px;min-width:20px;height:20px;font-size:12px;display:grid;place-items:center;padding:0 5px}
+.hero{margin:22px 0;border-radius:30px;overflow:hidden;position:relative;color:#fff;min-height:340px;display:flex;align-items:flex-end;background:#300f0a}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.82;animation:zoom 14s ease-in-out infinite alternate}@keyframes zoom{to{transform:scale(1.09)}}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#1d0805e8,transparent 65%);z-index:1}
+.hero .in{position:relative;z-index:2;padding:34px;max-width:640px}.pill{display:inline-block;background:#ffffff26;border:1px solid #ffffff55;padding:6px 12px;border-radius:99px;font-weight:800;font-size:13px}
+.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.15;margin:14px 0}.hero p{color:#ffe9dd;font-size:18px;line-height:1.8}
+.btn{background:var(--red);color:#fff;padding:14px 24px;border-radius:16px;font-weight:800;box-shadow:0 12px 26px #b4231845;transition:.2s}.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.97)}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none}.btn.full{width:100%}
+.search{display:flex;gap:10px;margin:20px 0}.search input{flex:1;padding:16px 18px;border-radius:18px;border:1px solid var(--line);background:#fff;font-size:16px;outline:none;transition:.25s}.search input:focus{border-color:var(--red);box-shadow:0 0 0 4px #b4231818}
+.search select{padding:0 14px;border-radius:18px;border:1px solid var(--line);background:#fff;font-weight:700}
+.cats{display:flex;gap:12px;overflow:auto;padding:4px 2px 14px;scrollbar-width:none}.cat{min-width:104px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:14px;text-align:center;font-weight:800;transition:.2s}.cat span{display:block;font-size:30px;margin-bottom:6px}.cat.on{background:var(--ink);color:#fff;transform:translateY(-3px)}
+.sec{display:flex;align-items:end;justify-content:space-between;margin:26px 0 14px}.sec h2{font-size:27px}.sec p{color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:26px;overflow:hidden;transition:.25s;animation:up .5s both}.card:hover{transform:translateY(-5px);box-shadow:0 20px 40px #7a271a1c}@keyframes up{from{opacity:0;transform:translateY(18px)}}
+.card .ph{position:relative;height:180px;overflow:hidden}.card .ph img{width:100%;height:100%;object-fit:cover;transition:.5s}.card:hover .ph img{transform:scale(1.08)}
+.off{position:absolute;top:12px;inset-inline-start:12px;background:var(--gold);color:#fff;padding:5px 10px;border-radius:99px;font-weight:800;font-size:13px}
+.fav{position:absolute;top:10px;inset-inline-end:10px;width:40px;height:40px;border-radius:50%;background:#ffffffe8;font-size:19px}.fav.on{color:var(--red)}
+.card .bd{padding:16px}.card h3{font-size:19px}.card .ds{color:var(--mut);line-height:1.7;font-size:14px;min-height:48px;margin:6px 0}
+.meta{display:flex;gap:8px;flex-wrap:wrap}.meta span{background:#fff3e8;color:var(--red2);padding:4px 9px;border-radius:99px;font-size:12px;font-weight:800}
+.row{display:flex;align-items:center;justify-content:space-between;margin-top:14px}.price{font-size:21px;font-weight:800;color:var(--red)}.price small{color:var(--mut);font-size:12px}.old{text-decoration:line-through;color:var(--mut);font-size:14px}
+.add{width:46px;height:46px;border-radius:15px;background:var(--red);color:#fff;font-size:24px;transition:.2s}.add:active{transform:scale(.88) rotate(90deg)}
+.offer{margin:28px 0;background:linear-gradient(135deg,#3a130c,#7a271a);color:#fff;border-radius:28px;padding:28px;display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.offer h2{font-size:30px}.offer p{color:#ffd9c9;margin-top:8px;line-height:1.8}.code{background:#ffffff1f;border:1px dashed #ffffff88;padding:12px 18px;border-radius:16px;font-family:"Space Grotesk";font-size:20px}
+nav.bottom{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:50;background:#241612f2;color:#fff;border-radius:24px;display:flex;padding:8px;gap:4px;box-shadow:0 20px 45px #0005}
+nav.bottom button{background:none;color:#d8c8bf;padding:10px 16px;border-radius:17px;font-weight:800}nav.bottom button.on{background:var(--red);color:#fff}
+.drawer{position:fixed;inset:0;z-index:80;background:#1d080580;opacity:0;pointer-events:none;transition:.25s}.drawer.open{opacity:1;pointer-events:auto}
+.sheet{position:absolute;bottom:0;left:0;right:0;max-height:92vh;overflow:auto;background:var(--cream);border-radius:30px 30px 0 0;padding:24px;transform:translateY(40px);transition:.3s}.drawer.open .sheet{transform:none}
+@media(min-width:760px){.sheet{left:50%;right:auto;width:min(680px,94vw);transform:translate(-50%,40px)}.drawer.open .sheet{transform:translate(-50%,0)}}
+.x{float:left;width:40px;height:40px;border-radius:50%;background:#fff;border:1px solid var(--line);font-size:18px}
+.detailimg{width:100%;height:300px;object-fit:cover;border-radius:24px}
+.opts{display:flex;gap:9px;flex-wrap:wrap;margin:10px 0 18px}.opt{padding:11px 16px;border-radius:14px;background:#fff;border:1px solid var(--line);font-weight:800}.opt.on{background:var(--red);color:#fff;border-color:var(--red)}
+label{font-weight:800;display:block;margin:14px 0 7px}input,textarea,select.f{width:100%;padding:14px;border-radius:15px;border:1px solid var(--line);background:#fff;outline:none}input:focus,textarea:focus{border-color:var(--red)}
+.qty{display:flex;align-items:center;gap:14px}.qty button{width:42px;height:42px;border-radius:13px;background:#fff;border:1px solid var(--line);font-size:20px;font-weight:800}
+.ci{display:flex;gap:14px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:12px;margin-bottom:12px}.ci img{width:78px;height:78px;border-radius:16px;object-fit:cover}
+.sum{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;line-height:2}.sum b{float:left}
+.timeline{margin:22px 0}.step{display:flex;gap:14px;padding-bottom:24px;position:relative}.step:before{content:"";position:absolute;top:38px;bottom:0;inset-inline-start:17px;width:2px;background:var(--line)}.step:last-child:before{display:none}
+.dot{width:36px;height:36px;border-radius:50%;background:#eee0d2;display:grid;place-items:center;z-index:1}.step.done .dot{background:var(--green);color:#fff}.step.now .dot{background:var(--red);color:#fff;animation:pulse 1.4s infinite}@keyframes pulse{50%{box-shadow:0 0 0 9px #b4231822}}
+.step p{color:var(--mut);font-size:14px}.empty{text-align:center;padding:50px 20px;color:var(--mut)}.empty span{font-size:54px;display:block}
+.toast{position:fixed;bottom:96px;left:50%;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:14px 22px;border-radius:16px;z-index:99;opacity:0;pointer-events:none;transition:.3s;font-weight:800}.toast.show{opacity:1;transform:translate(-50%,0)}
+.hidden{display:none!important}.prog{height:10px;background:#f0e2d6;border-radius:99px;overflow:hidden;margin:12px 0}.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--red));border-radius:99px;transition:width .8s}
+@media(max-width:640px){.grid{grid-template-columns:1fr 1fr;gap:12px}.card .ph{height:130px}.card .ds{display:none}.hero{min-height:300px}.hero .in{padding:24px}nav.bottom button{padding:10px 11px;font-size:13px}.search select{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<header><div class="hbar">
+<div class="logo"><i>🥩</i><div>بريمو ميت<small>PRIMO MEAT · توصيل خلال ٤٥ دقيقة</small></div></div><div class="sp"></div>
+<button class="iconbtn" onclick="openSheet('account')" aria-label="حسابي">👤</button>
+<button class="iconbtn" onclick="showFav()" aria-label="المفضلة">♥<span class="badge hidden" id="favB">0</span></button>
+<button class="iconbtn" onclick="openCart()" aria-label="السلة">🛒<span class="badge hidden" id="cartB">0</span></button>
+</div></header>
+
+<main class="wrap" id="home">
+<section class="hero"><img src="https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?q=80&w=1600&auto=format&fit=crop" alt="ستيك بريميوم">
+<div class="in"><span class="pill">🔥 طازج اليوم · تقطيع حسب الطلب</span><h1>لحمة بريميوم<br>توصل لبابك</h1><p>اختر القطعية والوزن وسمك التقطيع، واحنا نجهزها طازجة ونوصلها مبردة لحد باب البيت.</p><br><button class="btn" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">اطلب دلوقتي ↓</button></div></section>
+
+<div class="search"><input id="q" placeholder="🔎 دور على ريب آي، مفروم، تندرلوين..." oninput="render()"><select id="sort" onchange="render()"><option value="">ترتيب: الأقرب ليك</option><option value="low">السعر: من الأقل</option><option value="high">السعر: من الأعلى</option><option value="rate">الأعلى تقييم</option></select></div>
+<div class="cats" id="cats"></div>
+
+<div class="sec" id="menu"><div><h2 id="secT">تشكيلة النهاردة</h2><p id="secP">قطعيات مختارة وتتقطع بعد ما تطلب</p></div><button class="btn ghost" onclick="toggleOffers()" id="offBtn">🏷️ العروض بس</button></div>
+<div class="grid" id="grid"></div>
+<div class="empty hidden" id="empty"><span>🥩</span><h3>مفيش نتيجة مطابقة</h3><p>جرب كلمة تانية أو شوف كل التشكيلة</p><br><button class="btn" onclick="resetF()">عرض الكل</button></div>
+
+<section class="offer"><div><h2>خصم ٢٠٪ على أول طلب 🎉</h2><p>استخدم الكود عند إتمام الطلب، والتوصيل مجاني للطلبات فوق ١٥٠٠ جنيه.</p></div><button class="code" onclick="copyCode()">PRIMO20 ⧉</button></section>
+
+<div class="sec"><div><h2>طلباتي</h2><p>تابع طلبك خطوة بخطوة</p></div></div>
+<div id="orders"></div>
+</main>
+
+<nav class="bottom">
+<button class="on" onclick="goHome(this)">🏠 الرئيسية</button>
+<button onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'});setNav(this)">🥩 المنتجات</button>
+<button onclick="openCart();setNav(this)">🛒 السلة</button>
+<button onclick="showOrders();setNav(this)">📦 طلباتي</button>
+<button onclick="openSheet('account');setNav(this)">👤 حسابي</button>
+</nav>
+
+<div class="drawer" id="drawer" onclick="if(event.target===this)closeSheet()"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const IMG={
+ribeye:"https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?q=80&w=900&auto=format&fit=crop",
+steak:"https://images.unsplash.com/photo-1600891964092-4316c288032e?q=80&w=900&auto=format&fit=crop",
+grill:"https://images.unsplash.com/photo-1558030006-450675393462?q=80&w=900&auto=format&fit=crop",
+raw:"https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?q=80&w=900&auto=format&fit=crop",
+plate:"https://images.unsplash.com/photo-1546833999-b9f581a1996d?q=80&w=900&auto=format&fit=crop",
+bbq:"https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=900&auto=format&fit=crop"};
+const CATS=[["الكل","🥩"],["ستيك","🔥"],["مفروم","🍔"],["قطع طازجة","🔪"],["مشويات","🍖"],["عروض","🏷️"]];
+const P=[
+{id:1,n:"ريب آي بريميوم",en:"Ribeye Steak",c:"ستيك",p:1450,old:1750,r:4.9,img:IMG.ribeye,d:"تعرق دهني غني وطراوة استثنائية، مثالي للشوي على نار عالية.",tag:"الأكثر طلبا"},
+{id:2,n:"تندرلوين فيليه",en:"Beef Tenderloin",c:"ستيك",p:1650,r:5.0,img:IMG.steak,d:"أنعم قطعية في العجل، تدوب في الفم وتناسب العزومات.",tag:"بريميوم"},
+{id:3,n:"سيرلوين ستيك",en:"Sirloin Steak",c:"ستيك",p:1150,old:1320,r:4.8,img:IMG.grill,d:"توازن ممتاز بين الطعم والطراوة وسعر مناسب كل يوم.",tag:"قيمة ممتازة"},
+{id:4,n:"تي بون ستيك",en:"T-Bone Steak",c:"ستيك",p:1350,r:4.9,img:IMG.raw,d:"فيليه وستريب في قطعة واحدة حوالين العضم، طعم غني.",tag:"للمشاركة"},
+{id:5,n:"لحم مفروم بلدي",en:"Beef Mince",c:"مفروم",p:520,r:4.8,img:IMG.plate,d:"فرم طازج بنسبة دهن متوازنة للكفتة والبرجر والمكرونة.",tag:"فرم اليوم"},
+{id:6,n:"برجر بريمو جاهز",en:"Primo Burger Patties",c:"مفروم",p:640,old:760,r:4.9,img:IMG.bbq,d:"أقراص برجر متبلة بخلطة بريمو، جاهزة على الجريل.",tag:"جاهز للشوي"},
+{id:7,n:"مكعبات طهي بدون عضم",en:"Boneless Curry Cut",c:"قطع طازجة",p:780,r:4.7,img:IMG.raw,d:"مكعبات متساوية للطواجن والكاري واليخني، تستوي بالتساوي.",tag:"تقطيع متساوي"},
+{id:8,n:"موزة عجل",en:"Beef Shank",c:"قطع طازجة",p:690,r:4.8,img:IMG.plate,d:"غنية بالجيلاتين، شوربة وطواجن على نار هادية تطلع تحفة.",tag:"للشوربة"},
+{id:9,n:"ريش ضاني",en:"Lamb Chops",c:"مشويات",p:980,old:1150,r:4.9,img:IMG.grill,d:"ريش طرية بتتبيلة خفيفة، دقايق على الفحم وتجهز.",tag:"على الفحم"},
+{id:10,n:"كباب حلة بلدي",en:"Beef Cubes Grill",c:"مشويات",p:890,r:4.8,img:IMG.bbq,d:"قطع كباب مختارة من وش الفخدة، طرية وطعمها غني.",tag:"مشويات"},
+{id:11,n:"بوكس الشوي العائلي",en:"Family BBQ Box",c:"عروض",p:2490,old:3200,r:5.0,img:IMG.grill,d:"ريب آي وكباب وريش وبرجر يكفي عيلة كاملة في الويك إند.",tag:"وفّر ٧١٠"},
+{id:12,n:"بوكس الستيك الفاخر",en:"Steak Lovers Box",c:"عروض",p:2990,old:3800,r:5.0,img:IMG.ribeye,d:"ريب آي وتندرلوين وتي بون لعشاق الستيك الحقيقيين.",tag:"وفّر ٨١٠"}];
+let cat="الكل",offersOnly=false,favOnly=false;
+let cart=JSON.parse(localStorage.primoCart||"[]"),favs=JSON.parse(localStorage.primoFavs||"[]"),orders=JSON.parse(localStorage.primoOrders||"[]"),user=JSON.parse(localStorage.primoUser||"null");
+let cur=null,selW=500,selCut="سميك للشوي",qty=1;
+const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString("ar-EG")+" ج";
+function save(){localStorage.primoCart=JSON.stringify(cart);localStorage.primoFavs=JSON.stringify(favs);localStorage.primoOrders=JSON.stringify(orders);badges()}
+function badges(){$("cartB").textContent=cart.reduce((a,c)=>a+c.qty,0);$("cartB").classList.toggle("hidden",!cart.length);$("favB").textContent=favs.length;$("favB").classList.toggle("hidden",!favs.length)}
+function toast(m){$("toast").textContent=m;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2200)}
+$("cats").innerHTML=CATS.map(([n,i])=>`<button class="cat ${n==="الكل"?"on":""}" onclick="setCat('${n}',this)"><span>${i}</span>${n}</button>`).join("");
+function setCat(n,el){cat=n;favOnly=false;document.querySelectorAll(".cat").forEach(c=>c.classList.remove("on"));el.classList.add("on");$("secT").textContent=n==="الكل"?"تشكيلة النهاردة":n;render()}
+function toggleOffers(){offersOnly=!offersOnly;$("offBtn").textContent=offersOnly?"عرض الكل":"🏷️ العروض بس";render()}
+function showFav(){favOnly=true;cat="الكل";$("secT").textContent="المفضلة ♥";render();$("menu").scrollIntoView({behavior:"smooth"})}
+function resetF(){$("q").value="";offersOnly=false;favOnly=false;cat="الكل";render()}
+function render(){
+ let list=P.filter(p=>(cat==="الكل"||p.c===cat||(cat==="عروض"&&p.old))&&(!offersOnly||p.old)&&(!favOnly||favs.includes(p.id))&&(p.n+p.en+p.c).toLowerCase().includes($("q").value.trim().toLowerCase()));
+ const s=$("sort").value; if(s==="low")list.sort((a,b)=>a.p-b.p); if(s==="high")list.sort((a,b)=>b.p-a.p); if(s==="rate")list.sort((a,b)=>b.r-a.r);
+ $("empty").classList.toggle("hidden",!!list.length);
+ $("grid").innerHTML=list.map((p,i)=>`<article class="card" style="animation-delay:${i*60}ms">
+ <div class="ph"><img loading="lazy" src="${p.img}" alt="${p.n}" onclick="detail(${p.id})">${p.old?`<span class="off">خصم ${Math.round((1-p.p/p.old)*100)}٪</span>`:""}
+ <button class="fav ${favs.includes(p.id)?"on":""}" onclick="toggleFav(${p.id})" aria-label="مفضلة">${favs.includes(p.id)?"♥":"♡"}</button></div>
+ <div class="bd"><h3 onclick="detail(${p.id})">${p.n}</h3><p class="ds">${p.d}</p>
+ <div class="meta"><span>⭐ ${p.r}</span><span>${p.tag}</span><span>٥٠٠ جم / ١ كجم</span></div>
+ <div class="row"><div><div class="price">${fmt(p.p)} <small>/ كجم</small></div>${p.old?`<span class="old">${fmt(p.old)}</span>`:""}</div>
+ <button class="add" onclick="quickAdd(${p.id})" aria-label="أضف للسلة">+</button></div></div></article>`).join("");
+ badges();renderOrders();
+}
+function toggleFav(id){favs=favs.includes(id)?favs.filter(f=>f!==id):[...favs,id];save();render();toast(favs.includes(id)?"اتضافت للمفضلة ♥":"اتشالت من المفضلة")}
+function addToCart(p,w,cut,q){const k=p.id+"-"+w+"-"+cut;const ex=cart.find(c=>c.k===k);ex?ex.qty+=q:cart.push({k,id:p.id,w,cut,qty:q});save();toast("اتضافت للسلة 🛒")}
+function quickAdd(id){addToCart(P.find(p=>p.id===id),500,"سميك للشوي",1)}
+function openSheet(html){$("sheet").innerHTML=html;$("drawer").classList.add("open")}
+function closeSheet(){$("drawer").classList.remove("open")}
+function detail(id){cur=P.find(p=>p.id===id);selW=500;selCut="سميك للشوي";qty=1;drawDetail()}
+function drawDetail(){const p=cur,total=Math.round(p.p*selW/1000)*qty;
+ openSheet(`<button class="x" onclick="closeSheet()">✕</button><img class="detailimg" src="${p.img}" alt="${p.n}">
+ <div class="row"><h2 style="font-size:28px">${p.n}</h2><span class="meta"><span>⭐ ${p.r}</span></span></div>
+ <p style="color:var(--mut);line-height:1.9;margin:8px 0">${p.d} بنقطعها بعد طلبك ونغلفها مبردة، وتصلك جاهزة على التسوية اللي تحبها.</p>
+ <label>الوزن</label><div class="opts">${[250,500,1000,2000].map(w=>`<button class="opt ${selW===w?"on":""}" onclick="selW=${w};drawDetail()">${w===1000?"١ كجم":w===2000?"٢ كجم":w+" جم"}</button>`).join("")}</div>
+ <label>سمك التقطيع</label><div class="opts">${["رفيع","متوسط","سميك للشوي","مكعبات"].map(c=>`<button class="opt ${selCut===c?"on":""}" onclick="selCut='${c}';drawDetail()">${c}</button>`).join("")}</div>
+ <label>الكمية</label><div class="row"><div class="qty"><button onclick="qty=Math.max(1,qty-1);drawDetail()">−</button><b style="font-size:20px">${qty}</b><button onclick="qty++;drawDetail()">+</button></div>
+ <button class="fav ${favs.includes(p.id)?"on":""}" style="position:static" onclick="toggleFav(${p.id});drawDetail()">${favs.includes(p.id)?"♥":"♡"}</button></div><br>
+ <button class="btn full" onclick="addToCart(cur,selW,selCut,qty);openCart()">أضف للسلة · ${fmt(total)}</button>`)}
+function cartTotal(){return cart.reduce((a,c)=>{const p=P.find(x=>x.id===c.id);return a+Math.round(p.p*c.w/1000)*c.qty},0)}
+function openCart(){
+ if(!cart.length)return openSheet(`<button class="x" onclick="closeSheet()">✕</button><div class="empty"><span>🛒</span><h2>سلتك فاضية</h2><p>اختار قطعية تعجبك وابدأ طلبك</p><br><button class="btn" onclick="closeSheet()">تصفح المنتجات</button></div>`);
+ const sub=cartTotal(),ship=sub>=1500?0:60;
+ openSheet(`<button class="x" onclick="closeSheet()">✕</button><h2 style="font-size:27px;margin-bottom:16px">سلة الطلب 🛒</h2>
+ ${cart.map((c,i)=>{const p=P.find(x=>x.id===c.id);return `<div class="ci"><img src="${p.img}"><div style="flex:1"><b>${p.n}</b><p style="color:var(--mut);font-size:14px">${c.w} جم · ${c.cut}</p>
+ <div class="row"><div class="qty"><button onclick="chg(${i},-1)">−</button><b>${c.qty}</b><button onclick="chg(${i},1)">+</button></div><b>${fmt(Math.round(p.p*c.w/1000)*c.qty)}</b></div></div>
+ <button class="x" onclick="cart.splice(${i},1);save();openCart()">🗑</button></div>`}).join("")}
+ <label>كود الخصم</label><div style="display:flex;gap:8px"><input id="coupon" placeholder="PRIMO20"><button class="btn ghost" onclick="applyCoupon()">تطبيق</button></div><p id="cmsg" style="margin-top:6px"></p><br>
+ <div class="sum">المجموع الفرعي <b>${fmt(sub)}</b><br>التوصيل <b>${ship?fmt(ship):"مجاني 🎉"}</b><br><span id="discRow"></span><hr style="border:0;border-top:1px solid var(--line);margin:8px 0">الإجمالي <b id="grand">${fmt(sub+ship)}</b></div><br>
+ <button class="btn full" onclick="checkout(${sub},${ship})">إتمام الطلب ←</button>`)}
+let discount=0;
+function applyCoupon(){const v=$("coupon").value.trim().toUpperCase();discount=v==="PRIMO20"?Math.round(cartTotal()*.2):0;
+ $("cmsg").textContent=discount?"✅ اتطبق خصم ٢٠٪":"الكود مش صحيح، جرب PRIMO20";$("cmsg").style.color=discount?"var(--green)":"var(--red)";
+ const sub=cartTotal(),ship=sub>=1500?0:60;$("discRow").innerHTML=discount?`الخصم <b style="color:var(--green)">− ${fmt(discount)}</b><br>`:"";$("grand").textContent=fmt(sub+ship-discount)}
+function chg(i,d){cart[i].qty+=d;if(cart[i].qty<1)cart.splice(i,1);save();openCart()}
+function checkout(sub,ship){const total=sub+ship-discount;
+ openSheet(`<button class="x" onclick="openCart()">←</button><h2 style="font-size:27px">بيانات التوصيل 🚚</h2>
+ <label>الاسم بالكامل</label><input id="fName" value="${user?user.name:""}" placeholder="اسمك">
+ <label>رقم الموبايل</label><input id="fPhone" inputmode="tel" value="${user?user.phone:""}" placeholder="01xxxxxxxxx">
+ <label>العنوان</label><textarea id="fAddr" rows="2" placeholder="الشارع، العمارة، الدور، علامة مميزة">${user?user.addr:""}</textarea>
+ <label>معاد التوصيل</label><select class="f" id="fTime"><option>في أسرع وقت (٤٥ دقيقة)</option><option>النهاردة مساء</option><option>بكرة الصبح</option></select>
+ <label>طريقة الدفع</label><div class="opts" id="pay">${["كاش عند الاستلام","بطاقة عند الاستلام","محفظة إلكترونية"].map((m,i)=>`<button class="opt ${i===0?"on":""}" onclick="document.querySelectorAll('#pay .opt').forEach(o=>o.classList.remove('on'));this.classList.add('on')">${m}</button>`).join("")}</div>
+ <div class="sum">الإجمالي شامل التوصيل <b>${fmt(total)}</b></div><br>
+ <button class="btn full" onclick="placeOrder(${total})">تأكيد الطلب ✓</button>`)}
+function placeOrder(total){const name=$("fName").value.trim(),phone=$("fPhone").value.trim(),addr=$("fAddr").value.trim();
+ if(name.length<3||phone.length<10||addr.length<8)return toast("كمّل الاسم والموبايل والعنوان الأول 🙏");
+ const pay=document.querySelector("#pay .on").textContent;
+ const o={id:"PR"+Math.floor(1000+Math.random()*9000),items:cart.length,total,status:0,time:$("fTime").value,pay,at:new Date().toLocaleString("ar-EG")};
+ orders.unshift(o);cart=[];discount=0;save();closeSheet();toast("تم استلام طلبك 🎉 رقم "+o.id);showOrders();
+ setTimeout(()=>advance(o.id),9000);setTimeout(()=>advance(o.id),22000)}
+function advance(id){const o=orders.find(x=>x.id===id);if(o&&o.status<3){o.status++;save();renderOrders();toast("طلبك "+id+" اتحرك خطوة جديدة 📦")}}
+const STEPS=[["تم استلام الطلب","وصلنا طلبك وبنراجعه"],["بيتجهز ويتقطع","القطعيات بتتقطع طازجة حسب اختيارك"],["خرج للتوصيل","المندوب في الطريق ليك"],["تم التسليم","بالهنا والشفا 🥩"]];
+function renderOrders(){const el=$("orders");if(!el)return;
+ el.innerHTML=orders.length?orders.map(o=>`<div class="sum" style="margin-bottom:14px"><div class="row" style="margin:0"><b>طلب ${o.id}</b><span>${fmt(o.total)}</span></div>
+ <p style="color:var(--mut);font-size:14px">${o.items} منتج · ${o.pay} · ${o.time}</p>
+ <div class="prog"><i style="width:${(o.status+1)*25}%"></i></div>
+ <div class="timeline">${STEPS.map(([t,d],i)=>`<div class="step ${i<o.status?"done":i===o.status?"now":""}"><div class="dot">${i<o.status?"✓":i+1}</div><div><b>${t}</b><p>${d}</p></div></div>`).join("")}</div></div>`).join("")
+ :`<div class="empty"><span>📦</span><p>لسه معملتش طلبات، أول طلب عليه خصم ٢٠٪</p></div>`}
+function showOrders(){renderOrders();$("orders").scrollIntoView({behavior:"smooth"})}
+function copyCode(){navigator.clipboard&&navigator.clipboard.writeText("PRIMO20");toast("اتنسخ كود PRIMO20 🎉")}
+function setNav(el){document.querySelectorAll("nav.bottom button").forEach(b=>b.classList.remove("on"));el.classList.add("on")}
+function goHome(el){setNav(el);window.scrollTo({top:0,behavior:"smooth"})}
+function accountSheet(){openSheet(`<button class="x" onclick="closeSheet()">✕</button><h2 style="font-size:27px">حسابي 👤</h2>
+ ${user?`<p style="margin:14px 0;line-height:2">أهلا <b>${user.name}</b><br>📱 ${user.phone}<br>📍 ${user.addr}<br>⭐ نقاط بريمو: <b>${orders.length*120+250} نقطة</b></p>
+ <button class="btn full" onclick="showOrders();closeSheet()">طلباتي 📦</button><br><br><button class="btn ghost full" onclick="user=null;localStorage.removeItem('primoUser');accountSheet()">تسجيل الخروج</button>`
+ :`<label>الاسم</label><input id="aName" placeholder="اسمك"><label>الموبايل</label><input id="aPhone" placeholder="01xxxxxxxxx"><label>العنوان</label><textarea id="aAddr" rows="2" placeholder="عنوان التوصيل"></textarea><br>
+ <button class="btn full" onclick="saveUser()">حفظ الحساب ✓</button><p style="color:var(--mut);margin-top:12px;line-height:1.8">حسابك بيتحفظ على جهازك عشان الطلب الجاي يبقى أسرع.</p>`}`)}
+function saveUser(){const name=$("aName").value.trim(),phone=$("aPhone").value.trim(),addr=$("aAddr").value.trim();
+ if(name.length<3||phone.length<10)return toast("اكتب اسمك ورقم موبايل صحيح 🙏");
+ user={name,phone,addr};localStorage.primoUser=JSON.stringify(user);toast("أهلا بيك في بريمو ميت 🎉");accountSheet()}
+const _open=openSheet;openSheet=function(h){h==="account"?accountSheet():_open(h)};
+render();
+</script></body></html>
